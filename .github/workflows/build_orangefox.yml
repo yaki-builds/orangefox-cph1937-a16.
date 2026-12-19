@@ -319,9 +319,6 @@ jobs:
               export OF_USE_SYSTEM_FINGERPRINT=1
               export FOX_BUILD_DEBUG_MESSAGES=1
           fi
-
-          add_lunch_combo twrp_PCHM30-userdebug
-          add_lunch_combo twrp_PCHM30-eng
           EOF
 
           cat << 'EOF' > "$DEV/recovery.fstab"
