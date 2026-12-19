@@ -6,7 +6,7 @@ on:
       fox_branch:
         description: "OrangeFox manifest branch"
         required: true
-        default: "fox_12.1"
+        default: "12.1"
 
 permissions:
   contents: write
@@ -44,12 +44,14 @@ jobs:
 
       - name: Sync OrangeFox source
         run: |
+          rm -rf ~/ofox ~/fox_sync
           mkdir -p ~/ofox
           git config --global user.name "OrangeFox Builder"
           git config --global user.email "builder@example.com"
           git clone https://gitlab.com/OrangeFox/sync.git ~/fox_sync
           cd ~/fox_sync
-          ./orangefox_sync.sh --branch ${{ inputs.fox_branch }} --path ~/ofox
+          yes | ./orangefox_sync.sh --branch "${{ inputs.fox_branch }}" --path ~/ofox
+          test -f ~/ofox/build/envsetup.sh || (echo "ERROR: OrangeFox sync failed - build/envsetup.sh missing" && ls -la ~/ofox && exit 1)
 
       - name: Create PCHM30 / CPH1937 A16 Decrypt device tree & pull prebuilts
         run: |
