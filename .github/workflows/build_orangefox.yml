@@ -177,7 +177,6 @@ jobs:
           TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/kernel
           BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/dtbo.img
           BOARD_INCLUDE_RECOVERY_DTBO := true
-          BOARD_INCLUDE_DTB_IN_BOOTIMG := false
 
           # Partition Sizes (bytes)
           BOARD_FLASH_BLOCK_SIZE := 262144
