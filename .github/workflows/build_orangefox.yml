@@ -288,7 +288,7 @@ jobs:
               export OF_TARGET_DEVICES="PCHM30,CPH1937,OP4A54"
               export TARGET_DEVICE_ALT="CPH1937,OP4A54"
               export OF_MAINTAINER="hhsbjbsj"
-              export FOX_VERSION="R12.0_A16"
+              export FOX_MAINTAINER_PATCH_VERSION="A16_Decrypt"
               export FOX_BUILD_TYPE="Unofficial"
               export FOX_VARIANT="A16_DECRYPT"
               export OF_SCREEN_H=1600
