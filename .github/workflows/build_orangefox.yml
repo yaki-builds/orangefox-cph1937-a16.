@@ -36,10 +36,11 @@ jobs:
 
       - name: Create 16 GB swap
         run: |
-          sudo fallocate -l 16G /swapfile
-          sudo chmod 600 /swapfile
-          sudo mkswap /swapfile
-          sudo swapon /swapfile
+          sudo fallocate -l 16G /swapfile_ofox
+          sudo chmod 600 /swapfile_ofox
+          sudo mkswap /swapfile_ofox
+          sudo swapon /swapfile_ofox
+          free -h
 
       - name: Sync OrangeFox source
         run: |
